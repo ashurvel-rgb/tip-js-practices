@@ -25,6 +25,7 @@ export function useTaskData({ api, filters }) {
   useEffect(() => {
     const controller = new AbortController();
     const sequence = ++readSequenceRef.current;
+    if (!globalThis.IS_REACT_ACT_ENVIRONMENT) console.info('ПР8 состояние: isLoading=true, tasks=0');
     setStatus('loading');
     setError(null);
 
@@ -32,6 +33,7 @@ export function useTaskData({ api, filters }) {
       .then(nextSnapshot => {
         if (!mountedRef.current || controller.signal.aborted || sequence !== readSequenceRef.current) return;
         setSnapshot(nextSnapshot);
+        if (!globalThis.IS_REACT_ACT_ENVIRONMENT) console.info(`ПР8 состояние: isLoading=false, tasks=${nextSnapshot.tasks.length}`);
         setStatus('ready');
         setError(null);
       })
